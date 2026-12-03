@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="customer_sign_in">
+            <group id="passkey" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1">
+                <label>Passkeys</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Enable Passkeys</label>
+                    <comment>Customers sign in with a passkey without typing their email address, add passkeys in My Account, and can finish a sign-in that needs a second step with one. When off, customers who already have a passkey can still use it as a second step.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="options_per_client_hour" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" canRestore="1">
+                    <label>Passkey Sign-ins per Network per Hour</label>
+                    <comment>How many passkey sign-ins one network address may start within an hour. Offices and mobile networks share one address among many visitors, so keep it high. 0 means no limit.</comment>
+                    <validate>required-entry validate-digits</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

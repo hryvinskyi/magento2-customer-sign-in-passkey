@@ -1,0 +1,30 @@
+{
+    "hryvinskyi_customer_sign_in_passkey": {
+        "column": {
+            "factor_id": true,
+            "website_id": true,
+            "credential_id": true,
+            "credential_hash": true,
+            "public_key": true,
+            "sign_count": true,
+            "aaguid": true,
+            "transports": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_AD4D1A65419C86B45BA9F7A37E8D4CCA": true,
+            "HRYVINSKYI_CUSTOMER_SIGN_IN_PASSKEY_WEBSITE_ID_CREDENTIAL_HASH": true
+        }
+    },
+    "hryvinskyi_customer_sign_in_passkey_user": {
+        "column": {
+            "customer_id": true,
+            "user_handle": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "HRYVINSKYI_CSTR_SIGN_IN_PASSKEY_USR_CSTR_ID_CSTR_ENTT_ENTT_ID": true,
+            "HRYVINSKYI_CUSTOMER_SIGN_IN_PASSKEY_USER_USER_HANDLE": true
+        }
+    }
+}

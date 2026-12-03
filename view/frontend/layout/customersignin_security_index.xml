@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="customer.signin.security.sections">
+            <!-- Shown only where passkeys are switched on -->
+            <block class="Magento\Framework\View\Element\Template"
+                   name="customer.signin.security.passkey"
+                   template="Hryvinskyi_CustomerSignInPasskey::security/section.phtml">
+                <arguments>
+                    <argument name="security_view_model" xsi:type="object">Hryvinskyi\CustomerSignInFrontend\ViewModel\Security</argument>
+                    <argument name="passkey_view_model" xsi:type="object">Hryvinskyi\CustomerSignInPasskey\ViewModel\AccountSection</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

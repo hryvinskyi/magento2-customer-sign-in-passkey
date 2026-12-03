@@ -1,0 +1,17 @@
+parameters:
+    level: 10
+    phpVersion: 80100
+    paths:
+        - .
+    excludePaths:
+        - vendor (?)
+    bootstrapFiles:
+        - ../../../../vendor/autoload.php
+        - ../../../../dev/tests/integration/framework/autoload.php
+    scanFiles:
+        - Test/phpstan/generated/InvalidRequestExceptionFactory.stub
+        - Test/phpstan/generated/PasskeyDataWriterFactory.stub
+        - Test/phpstan/generated/PresentedPasskeyFactory.stub
+        - Test/phpstan/generated/StoredPasskeyFactory.stub
+    scanDirectories:
+        - ../../../../dev/tests/integration/framework

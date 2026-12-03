@@ -1,0 +1,42 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The "Sign in with a passkey" button, among the sign-in form's other ways to sign in, where passkeys are switched on
+ *
+ * The page is stored by the full-page cache: the button and its widget's config hold addresses and wording only. The
+ * button and its message are printed hidden; the widget shows the button on a browser with passkeys, and the message
+ * when a press ends with a sentence to tell. A part printed hidden carries no class, since a theme's rule for a class
+ * outweighs the `hidden` attribute: the widget puts on the classes named in its `data-shown-class` while it shows the
+ * part. The classes lay the button out as one of the section's actions, and the message on a line of its own below
+ * them.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInPasskey\ViewModel\SignInButton;
+
+$button = $block->getData('view_model');
+if (!$button instanceof SignInButton || !$button->isShown()) {
+    return;
+}
+?>
+<div class="customer-signin-alternatives-group" id="customer-signin-passkey">
+    <div data-role="passkey-supported" data-shown-class="customer-signin-alternatives-group" hidden>
+        <button type="button" class="action secondary" data-role="passkey-action">
+            <span><?= $escaper->escapeHtml(__('Sign in with a passkey')) ?></span>
+        </button>
+        <div role="alert"
+             data-role="passkey-message"
+             data-shown-class="message error customer-signin-alternatives-line"
+             hidden></div>
+    </div>
+</div>
+<script type="text/x-magento-init">
+    <?= /* @noEscape */ $button->getInitJson('#customer-signin-passkey') ?>
+</script>

@@ -1,0 +1,49 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The passkey's part of the second-step page, shown when the waiting customer has a passkey
+ *
+ * The part is printed hidden; the widget shows it on a browser with passkeys. A part printed hidden carries no class,
+ * since a theme's rule for a class outweighs the `hidden` attribute: the widget puts on the classes named in its
+ * `data-shown-class` while it shows the part.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInFrontend\ViewModel\Pending;
+use Hryvinskyi\CustomerSignInPasskey\ViewModel\SecondStep;
+
+$pending = $block->getData('pending_view_model');
+$passkey = $block->getData('passkey_view_model');
+if (!$pending instanceof Pending
+    || !$passkey instanceof SecondStep
+    || $pending->getFactorsOfMethod($passkey->getMethodCode()) === []
+) {
+    return;
+}
+?>
+<div class="customer-signin-passkey-verify" id="customer-signin-passkey-verify">
+    <fieldset data-role="passkey-supported" data-shown-class="fieldset" hidden>
+        <legend class="legend"><span><?= $escaper->escapeHtml(__('Passkey')) ?></span></legend>
+        <p class="field note">
+            <?= $escaper->escapeHtml(__('Confirm with the passkey on this device or your phone.')) ?>
+        </p>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="button" class="action primary" data-role="passkey-action">
+                    <span><?= $escaper->escapeHtml(__('Use a passkey')) ?></span>
+                </button>
+            </div>
+        </div>
+        <div role="alert" data-role="passkey-message" data-shown-class="message error" hidden></div>
+    </fieldset>
+</div>
+<script type="text/x-magento-init">
+    <?= /* @noEscape */ $passkey->getInitJson('#customer-signin-passkey-verify') ?>
+</script>

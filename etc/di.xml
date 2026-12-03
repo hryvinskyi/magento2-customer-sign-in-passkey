@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\CustomerSignInPasskey\Model\CeremonyChallengeStoreInterface"
+                type="Hryvinskyi\CustomerSignInPasskey\Model\CeremonyChallengeStore"/>
+    <preference for="Hryvinskyi\CustomerSignInPasskey\Model\PasskeyStoreInterface"
+                type="Hryvinskyi\CustomerSignInPasskey\Model\ResourceModel\PasskeyStore"/>
+    <preference for="Hryvinskyi\CustomerSignInPasskey\Model\UserHandleStoreInterface"
+                type="Hryvinskyi\CustomerSignInPasskey\Model\ResourceModel\UserHandleStore"/>
+    <preference for="Hryvinskyi\CustomerSignInPasskey\Model\CurrentStorefrontInterface"
+                type="Hryvinskyi\CustomerSignInPasskey\Model\CurrentStorefront"/>
+    <preference for="Hryvinskyi\CustomerSignInPasskey\Model\PasskeySettingsInterface"
+                type="Hryvinskyi\CustomerSignInPasskey\Model\PasskeySettings"/>
+
+    <!-- Methods join the pool only from a global di.xml: an area di.xml naming this argument replaces the list. -->
+    <type name="Hryvinskyi\CustomerSignIn\Model\MethodPool">
+        <arguments>
+            <argument name="methods" xsi:type="array">
+                <item name="passkey" xsi:type="object">Hryvinskyi\CustomerSignInPasskey\Model\PasskeyMethod</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Hryvinskyi\CustomerSignInPasskey\Model\CeremonyChallengeStore">
+        <arguments>
+            <argument name="session" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>
+            <argument name="storage" xsi:type="object">Magento\Customer\Model\Session\Storage</argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\CustomerSignInPasskey\Model\Http\SignedInCustomer">
+        <arguments>
+            <argument name="session" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Hryvinskyi\CustomerSignInPasskey\Model\Http\CredentialRequest">
+        <arguments>
+            <argument name="json" xsi:type="object">Magento\Framework\Serialize\Serializer\Json</argument>
+        </arguments>
+    </type>
+</config>
