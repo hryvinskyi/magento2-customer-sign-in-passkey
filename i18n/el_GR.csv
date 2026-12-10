@@ -34,3 +34,7 @@
 "For example: Work laptop","Για παράδειγμα: Φορητός υπολογιστής εργασίας"
 "Add a passkey","Προσθήκη κλειδιού πρόσβασης"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Αυτό το πρόγραμμα περιήγησης δεν μπορεί να δημιουργήσει κλειδιά πρόσβασης. Ανοίξτε αυτήν τη σελίδα σε πρόγραμμα περιήγησης που τα υποστηρίζει για να προσθέσετε ένα."
+"Use a passkey instead","Χρήση κλειδιού πρόσβασης αντί γι' αυτό"
+"Passkey provider","Πάροχος κλειδιού πρόσβασης"
+"Not reported by the browser","Δεν αναφέρθηκε από το πρόγραμμα περιήγησης"
+"Unknown (AAGUID %1)","Άγνωστος (AAGUID %1)"

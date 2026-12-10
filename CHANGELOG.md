@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-10
+
+### Added
+- The passkey provider of an added or removed passkey, named for the people a store tells about it through the
+  engine's factor details (`Model\PasskeyFactorDetails`): twenty common providers by authenticator model, which a
+  store extends through the `names` argument of `Model\AuthenticatorNames`.
+- The **Passkeys** section comes first on **Sign-in & Security** and offers itself as **Use a passkey instead** while
+  a customer sets up their first second step.
+
+### Changed
+- A passkey the store refuses to add says the store's own reason, for example a hold until a change of e-mail address
+  is confirmed, instead of `Passkey sign-in is not available.`
+- The passkey prompt of the second-step page says `Your sign-in took too long and has ended. Sign in again.` when the
+  waiting sign-in passed its time limit, and `There were too many wrong entries. Sign in again.` when its entries were
+  used up.
+- The limit of passkey sign-ins per network address counts the visitor's address as the store resolves it, behind a
+  proxy too when the store names the header that proxy sets (`hryvinskyi/magento2-client-address` 1.1).
+- **Passkey Sign-ins per Network per Hour** (`customer_sign_in/passkey/options_per_client_hour`) is read by the
+  sign-in engine's rule for number settings (`Hryvinskyi\CustomerSignIn\Api\SettingNumberInterface`), at least 0: a
+  value that is not a whole number written with digits alone (`300x`, ` 300 `, `-5`, an empty value), which was read
+  as 0 and turned the limit off, is read as the default of 300. `0` still means no limit. The admin and
+  `bin/magento config:set` refuse such a value on save.
+- Requires `hryvinskyi/magento2-customer-sign-in`, `-api` and `-frontend` 1.1, and `hryvinskyi/magento2-client-address` 1.1.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added

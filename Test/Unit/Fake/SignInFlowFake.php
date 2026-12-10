@@ -11,18 +11,22 @@ namespace Hryvinskyi\CustomerSignInPasskey\Test\Unit\Fake;
 
 use Hryvinskyi\CustomerSignInApi\Api\Data\PendingSignInInterface;
 use Hryvinskyi\CustomerSignInApi\Api\Data\SignInOutcomeInterface;
+use Hryvinskyi\CustomerSignInApi\Api\RefusalReason;
 use Hryvinskyi\CustomerSignInApi\Api\SignInFlowInterface;
 
 /**
- * A session whose waiting sign-in the test sets; it never runs a first step
+ * A session whose waiting sign-in, or why it ended, the test sets; it never runs a first step
  */
 class SignInFlowFake implements SignInFlowInterface
 {
     /**
      * @param PendingSignInInterface|null $pending
+     * @param RefusalReason|null $endedBy
      */
-    public function __construct(public ?PendingSignInInterface $pending = null)
-    {
+    public function __construct(
+        public ?PendingSignInInterface $pending = null,
+        public ?RefusalReason $endedBy = null
+    ) {
     }
 
     /**
@@ -39,6 +43,14 @@ class SignInFlowFake implements SignInFlowInterface
     public function pending(): ?PendingSignInInterface
     {
         return $this->pending;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function pendingEndedBy(): ?RefusalReason
+    {
+        return $this->endedBy;
     }
 
     /**

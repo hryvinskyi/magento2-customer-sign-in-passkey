@@ -34,3 +34,7 @@
 "For example: Work laptop","Například: Pracovní notebook"
 "Add a passkey","Přidat přístupový klíč"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Tento prohlížeč nemůže vytvářet přístupové klíče. Pro přidání klíče otevřete tuto stránku v prohlížeči, který je podporuje."
+"Use a passkey instead","Použít místo toho přístupový klíč"
+"Passkey provider","Poskytovatel přístupového klíče"
+"Not reported by the browser","Prohlížeč jej neuvedl"
+"Unknown (AAGUID %1)","Neznámý (AAGUID %1)"

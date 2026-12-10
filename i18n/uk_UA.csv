@@ -34,3 +34,7 @@
 "For example: Work laptop","Наприклад: робочий ноутбук"
 "Add a passkey","Додати ключ доступу"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Цей браузер не може створювати ключі доступу. Щоб додати ключ, відкрийте цю сторінку в браузері, який їх підтримує."
+"Use a passkey instead","Натомість використати ключ доступу"
+"Passkey provider","Постачальник ключа доступу"
+"Not reported by the browser","Браузер не повідомив"
+"Unknown (AAGUID %1)","Невідомо (AAGUID %1)"

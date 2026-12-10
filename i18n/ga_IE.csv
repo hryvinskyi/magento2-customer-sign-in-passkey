@@ -34,3 +34,7 @@
 "For example: Work laptop","Mar shampla: ríomhaire glúine oibre"
 "Add a passkey","Cuir eochair rochtana leis"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Ní féidir leis an mbrabhsálaí seo eochracha rochtana a chruthú. Oscail an leathanach seo i mbrabhsálaí a thacaíonn leo chun ceann a chur leis."
+"Use a passkey instead","Úsáid eochair rochtana ina ionad sin"
+"Passkey provider","Soláthraí na heochrach rochtana"
+"Not reported by the browser","Níor thuairiscigh an brabhsálaí é"
+"Unknown (AAGUID %1)","Anaithnid (AAGUID %1)"

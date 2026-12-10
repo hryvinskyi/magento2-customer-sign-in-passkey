@@ -143,4 +143,20 @@ class PasskeyStore implements PasskeyStoreInterface
             ['factor_id = ?' => $factorId, 'sign_count = ?' => $from]
         ) === 1;
     }
+
+    /**
+     * @inheritDoc
+     */
+    public function aaguidOf(int $factorId): ?string
+    {
+        $connection = $this->resource->getConnection();
+        // fetchOne() answers false when no row matches.
+        $aaguid = (string) $connection->fetchOne(
+            $connection->select()
+                ->from($this->resource->getTableName(self::TABLE), ['aaguid'])
+                ->where('factor_id = ?', $factorId)
+        );
+
+        return $aaguid === '' ? null : $aaguid;
+    }
 }

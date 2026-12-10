@@ -34,3 +34,7 @@
 "For example: Work laptop","De exemplu: Laptop de serviciu"
 "Add a passkey","Adăugați o cheie de acces"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Acest browser nu poate crea chei de acces. Deschideți această pagină într-un browser care le acceptă pentru a adăuga una."
+"Use a passkey instead","Folosiți în schimb o cheie de acces"
+"Passkey provider","Furnizorul cheii de acces"
+"Not reported by the browser","Necomunicat de browser"
+"Unknown (AAGUID %1)","Necunoscut (AAGUID %1)"

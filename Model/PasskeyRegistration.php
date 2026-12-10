@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Hryvinskyi\CustomerSignInPasskey\Model;
 
 use Hryvinskyi\CustomerSignInApi\Api\Data\EnrolmentResultInterface;
+use Hryvinskyi\CustomerSignInApi\Api\Exception\SignInRefusedException;
 use Hryvinskyi\CustomerSignInApi\Api\FactorEnrolmentInterface;
 use Magento\Framework\Exception\LocalizedException;
 
@@ -17,7 +18,8 @@ use Magento\Framework\Exception\LocalizedException;
  * Adds the passkey the browser just created to the signed-in customer's account
  *
  * The passkey is one factor, enrolled with its data in one transaction; the customer is e-mailed about it. A passkey
- * makes a second step due, so the account's first one comes with recovery codes.
+ * makes a second step due, so the account's first one comes with recovery codes. An enrolment the store refuses
+ * keeps the refusal's own reason, which is written for the customer.
  */
 class PasskeyRegistration
 {
@@ -29,7 +31,6 @@ class PasskeyRegistration
      * @param CurrentStorefrontInterface $storefront
      * @param FactorEnrolmentInterface $enrolment
      * @param PasskeyDataWriterFactory $writers
-     * @param PasskeyNotices $notices
      */
     public function __construct(
         private readonly PasskeyAvailability $availability,
@@ -38,8 +39,7 @@ class PasskeyRegistration
         private readonly NewPasskeyReader $newPasskeys,
         private readonly CurrentStorefrontInterface $storefront,
         private readonly FactorEnrolmentInterface $enrolment,
-        private readonly PasskeyDataWriterFactory $writers,
-        private readonly PasskeyNotices $notices
+        private readonly PasskeyDataWriterFactory $writers
     ) {
     }
 
@@ -65,8 +65,12 @@ class PasskeyRegistration
         ]);
         try {
             return $this->enrolment->enrol($customerId, PasskeyMethod::CODE, $label, $writer);
-        } catch (LocalizedException $refusal) {
-            throw new PasskeyRefusedException($this->notices->notAvailable(), false, $refusal);
+        } catch (SignInRefusedException $refusal) {
+            throw new PasskeyRefusedException(
+                __($refusal->getRawMessage(), $refusal->getParameters()),
+                false,
+                $refusal
+            );
         }
     }
 }

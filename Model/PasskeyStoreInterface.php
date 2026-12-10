@@ -59,4 +59,13 @@ interface PasskeyStoreInterface
      * @return bool False when another use moved the counter since it was read
      */
     public function advanceSignCount(int $factorId, int $from, int $to): bool;
+
+    /**
+     * Get the authenticator model (AAGUID) a passkey was added with
+     *
+     * @param int $factorId
+     * @return string|null 32 lower-case hex characters, all zeros when the browser hid it; null when the factor has
+     *                     no passkey
+     */
+    public function aaguidOf(int $factorId): ?string;
 }

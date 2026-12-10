@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-customer-sign-in-passkey",
     "description": "Passkey sign-in for the customer sign-in suite: customers add passkeys from their account, sign in with one without typing an address, and use one to finish a sign-in that needs a second step.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "authors": [
         {
@@ -12,10 +12,11 @@
     ],
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "hryvinskyi/magento2-client-address": "^1.1",
         "hryvinskyi/magento2-clock": "^1.0",
-        "hryvinskyi/magento2-customer-sign-in": "^1.0",
-        "hryvinskyi/magento2-customer-sign-in-api": "^1.0",
-        "hryvinskyi/magento2-customer-sign-in-frontend": "^1.0",
+        "hryvinskyi/magento2-customer-sign-in": "^1.1",
+        "hryvinskyi/magento2-customer-sign-in-api": "^1.1",
+        "hryvinskyi/magento2-customer-sign-in-frontend": "^1.1",
         "hryvinskyi/magento2-rate-limit": "^1.1",
         "hryvinskyi/magento2-webauthn": "^1.0",
         "magento/framework": "*",

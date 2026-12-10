@@ -34,3 +34,7 @@
 "For example: Work laptop","Например: Служебен лаптоп"
 "Add a passkey","Добавяне на ключ за достъп"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Този браузър не може да създава ключове за достъп. Отворете тази страница в браузър, който ги поддържа, за да добавите такъв."
+"Use a passkey instead","Използвайте ключ за достъп вместо това"
+"Passkey provider","Доставчик на ключа за достъп"
+"Not reported by the browser","Не е съобщено от браузъра"
+"Unknown (AAGUID %1)","Неизвестен (AAGUID %1)"

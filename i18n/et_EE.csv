@@ -34,3 +34,7 @@
 "For example: Work laptop","Näiteks: tööarvuti"
 "Add a passkey","Lisa pääsuvõti"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","See brauser ei saa pääsuvõtmeid luua. Pääsuvõtme lisamiseks avage see leht neid toetavas brauseris."
+"Use a passkey instead","Kasuta selle asemel pääsuvõtit"
+"Passkey provider","Pääsuvõtme pakkuja"
+"Not reported by the browser","Brauser ei teatanud"
+"Unknown (AAGUID %1)","Tundmatu (AAGUID %1)"

@@ -34,3 +34,7 @@
 "For example: Work laptop","For eksempel: Jobbmaskin"
 "Add a passkey","Legg til en tilgangsnøkkel"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Denne nettleseren kan ikke opprette tilgangsnøkler. Åpne denne siden i en nettleser som støtter dem for å legge til en."
+"Use a passkey instead","Bruk en tilgangsnøkkel i stedet"
+"Passkey provider","Leverandør av tilgangsnøkkel"
+"Not reported by the browser","Ikke oppgitt av nettleseren"
+"Unknown (AAGUID %1)","Ukjent (AAGUID %1)"

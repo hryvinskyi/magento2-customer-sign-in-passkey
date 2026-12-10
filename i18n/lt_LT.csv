@@ -34,3 +34,7 @@
 "For example: Work laptop","Pavyzdžiui: Darbo nešiojamasis kompiuteris"
 "Add a passkey","Pridėti slaptaraktį"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Ši naršyklė negali sukurti slaptarakčių. Norėdami jį pridėti, atidarykite šį puslapį naršyklėje, kuri juos palaiko."
+"Use a passkey instead","Vietoj to naudoti slaptaraktį"
+"Passkey provider","Slaptarakčio teikėjas"
+"Not reported by the browser","Naršyklė nenurodė"
+"Unknown (AAGUID %1)","Nežinomas (AAGUID %1)"

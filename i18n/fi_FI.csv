@@ -34,3 +34,7 @@
 "For example: Work laptop","Esimerkiksi: työkannettava"
 "Add a passkey","Lisää pääsyavain"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Tämä selain ei voi luoda pääsyavaimia. Avaa tämä sivu selaimessa, joka tukee niitä, jos haluat lisätä pääsyavaimen."
+"Use a passkey instead","Käytä sen sijaan pääsyavainta"
+"Passkey provider","Pääsyavaimen tarjoaja"
+"Not reported by the browser","Selain ei ilmoittanut"
+"Unknown (AAGUID %1)","Tuntematon (AAGUID %1)"

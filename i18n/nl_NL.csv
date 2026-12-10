@@ -34,3 +34,7 @@
 "For example: Work laptop","Bijvoorbeeld: werklaptop"
 "Add a passkey","Een passkey toevoegen"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Deze browser kan geen passkeys aanmaken. Open deze pagina in een browser die passkeys ondersteunt om er een toe te voegen."
+"Use a passkey instead","In plaats daarvan een passkey gebruiken"
+"Passkey provider","Passkey-aanbieder"
+"Not reported by the browser","Niet doorgegeven door de browser"
+"Unknown (AAGUID %1)","Onbekend (AAGUID %1)"

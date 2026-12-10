@@ -11,10 +11,13 @@
     <body>
         <referenceContainer name="customer.signin.security.sections">
             <!-- Shown only where passkeys are switched on -->
+            <!-- First: while a customer sets up a first second step, a passkey is what the page offers first -->
             <block class="Magento\Framework\View\Element\Template"
                    name="customer.signin.security.passkey"
-                   template="Hryvinskyi_CustomerSignInPasskey::security/section.phtml">
+                   template="Hryvinskyi_CustomerSignInPasskey::security/section.phtml"
+                   before="-">
                 <arguments>
+                    <argument name="alternative_label" xsi:type="string" translate="true">Use a passkey instead</argument>
                     <argument name="security_view_model" xsi:type="object">Hryvinskyi\CustomerSignInFrontend\ViewModel\Security</argument>
                     <argument name="passkey_view_model" xsi:type="object">Hryvinskyi\CustomerSignInPasskey\ViewModel\AccountSection</argument>
                 </arguments>

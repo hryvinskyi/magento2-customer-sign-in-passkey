@@ -34,6 +34,11 @@ class PasskeyStoreFake implements PasskeyStoreInterface
     public array $counterUpdates = [];
 
     /**
+     * @var array<int, string> The authenticator model of each factor's passkey
+     */
+    public array $aaguids = [];
+
+    /**
      * @inheritDoc
      */
     public function find(string $credentialId, int $websiteId): ?StoredPasskey
@@ -78,5 +83,13 @@ class PasskeyStoreFake implements PasskeyStoreInterface
         $this->counterUpdates[] = [$factorId, $from, $to];
 
         return $this->counterUnchanged;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function aaguidOf(int $factorId): ?string
+    {
+        return $this->aaguids[$factorId] ?? null;
     }
 }

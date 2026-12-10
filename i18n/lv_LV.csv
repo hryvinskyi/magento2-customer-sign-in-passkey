@@ -34,3 +34,7 @@
 "For example: Work laptop","Piemēram: Darba klēpjdators"
 "Add a passkey","Pievienot piekļuves atslēgu"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Šī pārlūkprogramma nevar izveidot piekļuves atslēgas. Lai to pievienotu, atveriet šo lapu pārlūkprogrammā, kas tās atbalsta."
+"Use a passkey instead","Tā vietā izmantot piekļuves atslēgu"
+"Passkey provider","Piekļuves atslēgas nodrošinātājs"
+"Not reported by the browser","Pārlūkprogramma to nenorādīja"
+"Unknown (AAGUID %1)","Nezināms (AAGUID %1)"

@@ -34,3 +34,7 @@
 "For example: Work laptop","Na primjer: Poslovno prijenosno računalo"
 "Add a passkey","Dodaj pristupni ključ"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Ovaj preglednik ne može izraditi pristupne ključeve. Otvorite ovu stranicu u pregledniku koji ih podržava da biste ga dodali."
+"Use a passkey instead","Umjesto toga upotrijebite pristupni ključ"
+"Passkey provider","Pružatelj pristupnog ključa"
+"Not reported by the browser","Preglednik ga nije naveo"
+"Unknown (AAGUID %1)","Nepoznat (AAGUID %1)"

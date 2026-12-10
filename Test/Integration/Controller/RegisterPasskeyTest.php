@@ -9,15 +9,23 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CustomerSignInPasskey\Test\Integration\Controller;
 
+use Hryvinskyi\CustomerSignIn\Model\EnrolmentAdmissions;
+use Hryvinskyi\CustomerSignIn\Model\EnrolmentValidator;
+use Hryvinskyi\CustomerSignIn\Model\FactorEnrolment;
 use Hryvinskyi\CustomerSignInApi\Api\CustomerFactorsInterface;
+use Hryvinskyi\CustomerSignInApi\Api\EnrolmentAdmissionInterface;
 use Hryvinskyi\CustomerSignInFrontend\Model\NewRecoveryCodesFlashInterface;
+use Hryvinskyi\CustomerSignInPasskey\Model\PasskeyRegistration;
 use Hryvinskyi\CustomerSignInPasskey\Test\Integration\Fixture\PasskeyStorefrontTestCase;
 use Magento\Customer\Test\Fixture\Customer as CustomerFixture;
+use Magento\Framework\Phrase;
 use Magento\Store\Model\ScopeInterface;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\Config;
 use Magento\TestFramework\Fixture\DataFixture;
 use Magento\TestFramework\Fixture\DbIsolation;
+use Magento\TestFramework\Helper\Bootstrap;
+use Magento\TestFramework\ObjectManager;
 
 /**
  * Adding a passkey from the account:
@@ -25,6 +33,7 @@ use Magento\TestFramework\Fixture\DbIsolation;
  * - the first passkey turns the second step on: its recovery codes are shown once, and a password alone no longer
  *   signs in;
  * - a passkey the account already has is not added a second time;
+ * - a passkey the store refuses to add for now is refused with the store's own reason;
  * - a customer whose sign-in is not recent is signed out and sent to sign in again, and gets no options.
  */
 #[AppArea('frontend')]
@@ -109,6 +118,32 @@ class RegisterPasskeyTest extends PasskeyStorefrontTestCase
         self::assertCount(1, $this->factorsOf($customerId, 'passkey'));
     }
 
+    #[Config('web/secure/base_url', self::ORIGIN . '/', ScopeInterface::SCOPE_STORE, 'default')]
+    #[Config('web/secure/base_link_url', self::ORIGIN . '/', ScopeInterface::SCOPE_STORE, 'default')]
+    #[DataFixture(CustomerFixture::class, as: 'customer')]
+    public function testAPasskeyTheStoreRefusesForNowIsRefusedWithTheStoresReason(): void
+    {
+        $customerId = $this->fixtureId('customer');
+        $this->signedInMinutesAgo($customerId, 1);
+        $this->postForm('customersignin/passkey/registerOptions');
+        $options = $this->json()['options'] ?? null;
+        self::assertIsArray($options);
+        $this->nextRequest();
+
+        $this->refuseEnrolments('Confirm the change of your e-mail address before you add a sign-in method.');
+        try {
+            $this->postCredential('customersignin/passkey/register', $this->device()->create($options));
+        } finally {
+            $this->acceptEnrolments();
+        }
+
+        self::assertSame(
+            ['ok' => false, 'message' => 'Confirm the change of your e-mail address before you add a sign-in method.'],
+            $this->json()
+        );
+        self::assertSame([], $this->factorsOf($customerId, 'passkey'));
+    }
+
     #[DataFixture(CustomerFixture::class, as: 'customer')]
     public function testACustomerWhoseSignInIsNotRecentIsSentToSignInAgain(): void
     {
@@ -122,5 +157,74 @@ class RegisterPasskeyTest extends PasskeyStorefrontTestCase
         self::assertIsString($answer['redirectUrl'] ?? null);
         self::assertStringContainsString('customer/account/login', $answer['redirectUrl']);
         self::assertNull($this->signedInCustomerId());
+    }
+
+    /**
+     * Make the store's enrolment admissions refuse every customer with a sentence
+     *
+     * @param string $sentence
+     * @return void
+     */
+    private function refuseEnrolments(string $sentence): void
+    {
+        $objects = $this->objects();
+        $objects->addSharedInstance(
+            new class (__($sentence)) implements EnrolmentAdmissionInterface {
+                /**
+                 * @param Phrase $sentence
+                 */
+                public function __construct(private readonly Phrase $sentence)
+                {
+                }
+
+                /**
+                 * @inheritDoc
+                 */
+                public function refusal(int $customerId): Phrase
+                {
+                    return $this->sentence;
+                }
+            },
+            EnrolmentAdmissions::class
+        );
+        $this->forgetEnrolment($objects);
+    }
+
+    /**
+     * Give the store its own enrolment admissions back
+     *
+     * @return void
+     */
+    private function acceptEnrolments(): void
+    {
+        $objects = $this->objects();
+        $objects->removeSharedInstance(EnrolmentAdmissions::class);
+        $this->forgetEnrolment($objects);
+    }
+
+    /**
+     * Drop the services that hold the enrolment admissions, so the next request builds them anew
+     *
+     * @param ObjectManager $objects
+     * @return void
+     */
+    private function forgetEnrolment(ObjectManager $objects): void
+    {
+        $objects->removeSharedInstance(EnrolmentValidator::class);
+        $objects->removeSharedInstance(FactorEnrolment::class);
+        $objects->removeSharedInstance(PasskeyRegistration::class);
+    }
+
+    /**
+     * @return ObjectManager
+     */
+    private function objects(): ObjectManager
+    {
+        $objects = Bootstrap::getObjectManager();
+        if (!$objects instanceof ObjectManager) {
+            throw new \LogicException('The test application has no test object manager.');
+        }
+
+        return $objects;
     }
 }

@@ -34,3 +34,7 @@
 "For example: Work laptop","Till exempel: Jobbdator"
 "Add a passkey","Lägg till en passkey"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Den här webbläsaren kan inte skapa passkeys. Öppna den här sidan i en webbläsare som stöder dem för att lägga till en."
+"Use a passkey instead","Använd en passkey i stället"
+"Passkey provider","Passkey-leverantör"
+"Not reported by the browser","Inte angiven av webbläsaren"
+"Unknown (AAGUID %1)","Okänd (AAGUID %1)"

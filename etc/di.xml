@@ -28,6 +28,45 @@
         </arguments>
     </type>
 
+    <preference for="Hryvinskyi\CustomerSignInPasskey\Model\AuthenticatorNamesInterface"
+                type="Hryvinskyi\CustomerSignInPasskey\Model\AuthenticatorNames"/>
+
+    <!-- Details providers join the pool only from a global di.xml: an area di.xml naming it replaces the list. -->
+    <type name="Hryvinskyi\CustomerSignIn\Model\FactorDetails">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="passkey" xsi:type="object">Hryvinskyi\CustomerSignInPasskey\Model\PasskeyFactorDetails</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Passkey providers by authenticator model (AAGUID, without dashes); a store adds its own items. -->
+    <type name="Hryvinskyi\CustomerSignInPasskey\Model\AuthenticatorNames">
+        <arguments>
+            <argument name="names" xsi:type="array">
+                <item name="ea9b8d664d011d213ce4b6b48cb575d4" xsi:type="string">Google Password Manager</item>
+                <item name="fbfc3007154e4ecc8c0b6e020557d7bd" xsi:type="string">Apple Passwords</item>
+                <item name="dd4ec289e01d41c9bb8970fa845d4bf2" xsi:type="string">iCloud Keychain (Managed)</item>
+                <item name="08987058cadc4b81b6e130de50dcbe96" xsi:type="string">Windows Hello</item>
+                <item name="9ddd1817af5a4672a2b93e3dd95000a9" xsi:type="string">Windows Hello</item>
+                <item name="6028b017b1d44c02b4b3afcdafc96bb2" xsi:type="string">Windows Hello</item>
+                <item name="d345266801fd4c12926c83a4204853aa" xsi:type="string">Microsoft Password Manager</item>
+                <item name="adce000235bcc60a648b0b25f1f05503" xsi:type="string">Chrome on Mac</item>
+                <item name="b53976664885aa6bcebfe52262a439a2" xsi:type="string">Chromium Browser</item>
+                <item name="771b48fdd3d44f749232fc157ab0507a" xsi:type="string">Edge on Mac</item>
+                <item name="53414d53554e47000000000000000000" xsi:type="string">Samsung Pass</item>
+                <item name="bada5566a7aa401fbd9645619a55120d" xsi:type="string">1Password</item>
+                <item name="d548826e79b4db40a3d811116f7e8349" xsi:type="string">Bitwarden</item>
+                <item name="531126d6e717415c93203d9aa6981239" xsi:type="string">Dashlane</item>
+                <item name="b78a0a556ef8d246a042ba0f6d55050c" xsi:type="string">LastPass</item>
+                <item name="0ea242b443c44a1b8b17dd6d0b6baec6" xsi:type="string">Keeper</item>
+                <item name="b84e404815dc4dd08640f4f60813c8af" xsi:type="string">NordPass</item>
+                <item name="50726f746f6e5061737350726f746f6e" xsi:type="string">Proton Pass</item>
+                <item name="f38095407f1449c1a8b38f813b225541" xsi:type="string">Enpass</item>
+                <item name="fdb141b25d84443e8a354698c205a502" xsi:type="string">KeePassXC</item>
+            </argument>
+        </arguments>
+    </type>
+
     <type name="Hryvinskyi\CustomerSignInPasskey\Model\CeremonyChallengeStore">
         <arguments>
             <argument name="session" xsi:type="object">Magento\Customer\Model\Session\Proxy</argument>

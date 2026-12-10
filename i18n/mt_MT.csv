@@ -34,3 +34,7 @@
 "For example: Work laptop","Pereżempju: Laptop tax-xogħol"
 "Add a passkey","Żid passkey"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Dan il-brawżer ma jistax joħloq passkeys. Iftaħ din il-paġna f'brawżer li jappoġġjahom biex iżżid waħda."
+"Use a passkey instead","Uża passkey minflok"
+"Passkey provider","Fornitur tal-passkey"
+"Not reported by the browser","Il-browser ma rrappurtahx"
+"Unknown (AAGUID %1)","Mhux magħruf (AAGUID %1)"

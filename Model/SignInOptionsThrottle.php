@@ -9,14 +9,17 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CustomerSignInPasskey\Model;
 
+use Hryvinskyi\ClientAddress\Api\ClientAddressInterface;
 use Hryvinskyi\RateLimit\Api\ClientAddressKeyInterface;
 use Hryvinskyi\RateLimit\Api\Data\RateLimitRuleInterface;
 use Hryvinskyi\RateLimit\Api\RateLimitRuleFactoryInterface;
 use Hryvinskyi\RateLimit\Api\RuleRateLimiterInterface;
-use Magento\Framework\HTTP\PhpEnvironment\RemoteAddress;
 
 /**
  * Counts the sign-in options each client address asks for, within any hour
+ *
+ * The address is the visitor's as the store resolves it, behind a proxy too when the store names the header that
+ * proxy sets.
  *
  * The sign-in page asks for options on every view where the browser can offer passkeys in the address field, and one
  * office or mobile network serves many visitors from one address, so the configured allowance is generous. Addresses
@@ -32,7 +35,7 @@ class SignInOptionsThrottle
      * @param RuleRateLimiterInterface $limiter
      * @param RateLimitRuleFactoryInterface $rules
      * @param ClientAddressKeyInterface $clientKeys
-     * @param RemoteAddress $remoteAddress
+     * @param ClientAddressInterface $visitor
      * @param PasskeySettingsInterface $settings
      * @param CurrentStorefrontInterface $storefront
      */
@@ -40,7 +43,7 @@ class SignInOptionsThrottle
         private readonly RuleRateLimiterInterface $limiter,
         private readonly RateLimitRuleFactoryInterface $rules,
         private readonly ClientAddressKeyInterface $clientKeys,
-        private readonly RemoteAddress $remoteAddress,
+        private readonly ClientAddressInterface $visitor,
         private readonly PasskeySettingsInterface $settings,
         private readonly CurrentStorefrontInterface $storefront
     ) {
@@ -59,7 +62,7 @@ class SignInOptionsThrottle
             $this->settings->optionsPerClientHour($this->storefront->websiteId()),
             self::WINDOW_SECONDS
         );
-        $subject = $this->clientKeys->of((string)$this->remoteAddress->getRemoteAddress());
+        $subject = $this->clientKeys->of($this->visitor->current());
 
         return $this->limiter->consume($rule, $subject)->getGranted() > 0;
     }

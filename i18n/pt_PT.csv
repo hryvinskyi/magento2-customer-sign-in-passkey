@@ -34,3 +34,7 @@
 "For example: Work laptop","Por exemplo: Portátil do trabalho"
 "Add a passkey","Adicionar uma chave de acesso"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Este navegador não pode criar chaves de acesso. Abra esta página num navegador que as suporte para adicionar uma."
+"Use a passkey instead","Utilizar uma chave de acesso em vez disso"
+"Passkey provider","Fornecedor da chave de acesso"
+"Not reported by the browser","Não indicado pelo navegador"
+"Unknown (AAGUID %1)","Desconhecido (AAGUID %1)"

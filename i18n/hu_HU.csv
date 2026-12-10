@@ -34,3 +34,7 @@
 "For example: Work laptop","Például: Munkahelyi laptop"
 "Add a passkey","Hozzáférési kulcs hozzáadása"
 "This browser cannot create passkeys. Open this page in a browser that supports them to add one.","Ez a böngésző nem tud hozzáférési kulcsot létrehozni. Hozzáadáshoz nyissa meg ezt az oldalt egy olyan böngészőben, amely támogatja őket."
+"Use a passkey instead","Inkább hozzáférési kulcs használata"
+"Passkey provider","Hozzáférési kulcs szolgáltatója"
+"Not reported by the browser","A böngésző nem jelezte"
+"Unknown (AAGUID %1)","Ismeretlen (AAGUID %1)"

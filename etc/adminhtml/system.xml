@@ -22,6 +22,7 @@
                        showInDefault="1" showInWebsite="1" canRestore="1">
                     <label>Passkey Sign-ins per Network per Hour</label>
                     <comment>How many passkey sign-ins one network address may start within an hour. Offices and mobile networks share one address among many visitors, so keep it high. 0 means no limit.</comment>
+                    <backend_model>Hryvinskyi\CustomerSignIn\Model\Config\Backend\NumberOfZeroOrMore</backend_model>
                     <validate>required-entry validate-digits</validate>
                     <depends>
                         <field id="enabled">1</field>

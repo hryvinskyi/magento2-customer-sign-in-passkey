@@ -12,7 +12,7 @@ A sign-in method of the customer sign-in suite. A customer adds passkeys from **
 - Below it, the field **Name of the new passkey** (for example `Work laptop`, up to 64 characters) and the button **Add a passkey**. The browser asks the customer to create the passkey and unlock the device. The page then shows `The passkey was added.` A passkey added without a name is listed as **Passkey**.
 - A browser that cannot create passkeys shows `This browser cannot create passkeys. Open this page in a browser that supports them to add one.` in place of the field and the button.
 
-Adding or removing a passkey needs a recent sign-in, and the customer gets an email about each passkey added or removed (both from `hryvinskyi/magento2-customer-sign-in-frontend` and the sign-in engine). A passkey is also a second step: the customer's first passkey gives them ten recovery codes, shown once on **Sign-in & Security** after the add, and from then on a sign-in with the password or an email code goes on to **Finish signing in**, where the passkey or a recovery code finishes it. The codes go with the customer's last second-step method. While the store requires a second step from the customer's group, the customer cannot remove their last second step: the page shows `Your store requires a second sign-in step. Add another method before you remove this one.`
+Adding or removing a passkey needs a recent sign-in, and the customer gets an email about each passkey added or removed (both from `hryvinskyi/magento2-customer-sign-in-frontend` and the sign-in engine). While the customer has no second step yet, the **Passkeys** section is the one **Sign-in & Security** shows first; the other methods are folded under the words that offer them instead (for example **Use an authenticator app instead**). A passkey is also a second step: the customer's first passkey gives them ten recovery codes, shown once on **Sign-in & Security** after the add, and from then on a sign-in with the password or an email code goes on to **Finish signing in**, where the passkey or a recovery code finishes it. The codes go with the customer's last second-step method. While the store requires a second step from the customer's group, the customer cannot remove their last second step: the page shows `Your store requires a second sign-in step. Add another method before you remove this one.`
 
 ### Sign in with a passkey
 
@@ -48,9 +48,9 @@ On **Finish signing in**, a customer who has a passkey sees a **Passkey** part: 
 | Setting | Path | Scope | Default | Effect |
 |---|---|---|---|---|
 | **Enable Passkeys** | `customer_sign_in/passkey/enabled` | Website | `1` (**Yes**) | Shows **Sign in with a passkey**, the autofill and the **Passkeys** section, and lets customers add passkeys and sign in with them. |
-| **Passkey Sign-ins per Network per Hour** | `customer_sign_in/passkey/options_per_client_hour` | Website | `300` | How many passkey sign-ins one network address may start in any hour. `0` means no limit. Shown while **Enable Passkeys** is **Yes**. |
+| **Passkey Sign-ins per Network per Hour** | `customer_sign_in/passkey/options_per_client_hour` | Website | `300` | How many passkey sign-ins one network address may start in any hour. `0` means no limit. A value that is not a whole number of 0 or more written with digits alone (`300x`, ` 300 `, `-1`) is refused on save, in the admin and through `bin/magento config:set`; written into `app/etc/env.php` by hand, it gives the default of 300. Shown while **Enable Passkeys** is **Yes**. |
 
-Every view of the sign-in page on a browser with passkey autofill starts a passkey sign-in, and an office or a mobile network shares one address among many visitors. Keep the limit high.
+Every view of the sign-in page on a browser with passkey autofill starts a passkey sign-in, and an office or a mobile network shares one address among many visitors. Keep the limit high. The address is the visitor's as the store resolves it: behind a proxy, name the header that proxy sets in the configuration of `hryvinskyi/magento2-client-address`, or every visitor counts as the proxy's one address.
 
 ### When it is switched off
 
@@ -75,7 +75,7 @@ On that website the sign-in page shows no passkey button and no autofill, **Sign
 
 - Magento Open Source or Adobe Commerce 2.4.x with a Luma-based theme, served over HTTPS. The suite is built and tested on 2.4.9.
 - PHP 8.1 to 8.5.
-- `hryvinskyi/magento2-customer-sign-in-api`, `-customer-sign-in` and `-customer-sign-in-frontend` ^1.0, `hryvinskyi/magento2-webauthn` ^1.0, `hryvinskyi/magento2-rate-limit` ^1.1 and `hryvinskyi/magento2-clock` ^1.0.
+- `hryvinskyi/magento2-customer-sign-in-api`, `-customer-sign-in` and `-customer-sign-in-frontend` ^1.1, `hryvinskyi/magento2-webauthn` ^1.0, `hryvinskyi/magento2-rate-limit` ^1.1, `hryvinskyi/magento2-client-address` ^1.1 and `hryvinskyi/magento2-clock` ^1.0.
 - The platform's Config, Customer and Store modules.
 
 ## Installation
@@ -99,9 +99,11 @@ Verify on the storefront, in a browser with passkeys: sign in as a customer, ope
 |---|---|
 | Method pool | Item `passkey` in the `methods` argument of `Hryvinskyi\CustomerSignIn\Model\MethodPool`, global `etc/di.xml`: `Model\PasskeyMethod`, roles `SignIn`, `Verification` and `Enforcement`. |
 | Storefront route | Added to frontName `customersignin` before `Hryvinskyi_CustomerSignInFrontend`, all POST with JSON answers and the form key checked: `passkey/signInOptions`, `passkey/signIn`, `passkey/registerOptions`, `passkey/register`, `passkey/verifyOptions`, `passkey/verify`. |
-| Layout | `customer_account_login`: `customer.signin.passkey.button` in `customer.signin.login.alternatives` (the sign-in form's other ways to sign in, from `hryvinskyi/magento2-customer-sign-in-frontend`), last. `customersignin_security_index`: `customer.signin.security.passkey` in `customer.signin.security.sections`. `customersignin_verify_index`: `customer.signin.verify.passkey` in `customer.signin.verify.methods`. |
+| Layout | `customer_account_login`: `customer.signin.passkey.button` in `customer.signin.login.alternatives` (the sign-in form's other ways to sign in, from `hryvinskyi/magento2-customer-sign-in-frontend`), last. `customersignin_security_index`: `customer.signin.security.passkey` in `customer.signin.security.sections`, first, with the argument `alternative_label` **Use a passkey instead**. `customersignin_verify_index`: `customer.signin.verify.passkey` in `customer.signin.verify.methods`. |
 | Scripts | `js/passkey-sign-in`, `js/passkey-register`, `js/passkey-verify`, with `passkey-widget`, `passkey-ceremony`, `passkey-endpoints`, `passkey-page`, `widget-config` and `autocomplete-tokens`. |
 | Tables | `hryvinskyi_customer_sign_in_passkey` (one row per passkey factor: website, credential id and its SHA-256, public key, signature counter, authenticator model, transports; deleted with its factor) and `hryvinskyi_customer_sign_in_passkey_user` (the random user handle of each customer; deleted with the customer). |
+| Factor details | Item `passkey` in the `providers` argument of `Hryvinskyi\CustomerSignIn\Model\FactorDetails`, global `etc/di.xml`: `Model\PasskeyFactorDetails` names the passkey provider for the people told about an added or removed passkey. |
+| Passkey providers | Argument `names` of `Model\AuthenticatorNames`, global `etc/di.xml`: the provider's name by authenticator model (AAGUID, 32 lower-case hex characters without dashes) for twenty common providers. |
 | Rate-limit bucket | `customer_sign_in_passkey_client`: passkey sign-ins started per client address, sliding hour. |
 
 The package registers no cron job, command or ACL resource.
@@ -121,6 +123,20 @@ The method joins the engine's pool from the global `etc/di.xml`, keyed by its co
 ```
 
 `PasskeyMethod` implements `Hryvinskyi\CustomerSignInApi\Api\SignInMethodInterface`: code `passkey`, label `Passkey`, roles `[SignInRole::SignIn, SignInRole::Verification, SignInRole::Enforcement]`, switched on per website by `customer_sign_in/passkey/enabled`. With the `Enforcement` role a customer's passkey makes the second step due after any other first step. Its sign-in button, account section and second-step part use the containers and view models of `hryvinskyi/magento2-customer-sign-in-frontend`, and the WebAuthn ceremonies come from `hryvinskyi/magento2-webauthn`.
+
+### Passkey providers
+
+When a passkey is added or removed, the people a store tells about it (for example a security team, with `hryvinskyi/magento2-customer-sign-in-protection`) read **Passkey provider**: the provider's name when the store lists the authenticator model the browser reported, `Not reported by the browser` when the browser hid it, and `Unknown (AAGUID <model>)` otherwise, with the model in its dashed form to look up. A store names more providers in a global `etc/di.xml`:
+
+```xml
+<type name="Hryvinskyi\CustomerSignInPasskey\Model\AuthenticatorNames">
+    <arguments>
+        <argument name="names" xsi:type="array">
+            <item name="00112233445566778899aabbccddeeff" xsi:type="string">Example Keys</item>
+        </argument>
+    </arguments>
+</type>
+```
 
 ## Tests
 

@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\CustomerSignInPasskey\Test\Unit\Model;
 
+use Hryvinskyi\CustomerSignInApi\Api\RefusalReason;
+use Hryvinskyi\CustomerSignInFrontend\Model\SignInNotices;
 use Hryvinskyi\CustomerSignInPasskey\Model\CeremonyChallenges;
 use Hryvinskyi\CustomerSignInPasskey\Model\Data\StoredPasskey;
 use Hryvinskyi\CustomerSignInPasskey\Model\PasskeyNotices;
@@ -25,7 +27,8 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Options to answer a second step are given only for a waiting sign-in, and offer only the waiting customer's
- * passkeys; without one of either, no challenge is issued
+ * passkeys; without one of either, no challenge is issued; a waiting sign-in that ended is refused with the reason
+ * it ended
  */
 class VerificationOptionsTest extends TestCase
 {
@@ -55,7 +58,21 @@ class VerificationOptionsTest extends TestCase
             self::fail('Options were given');
         } catch (PasskeyRefusedException $refusal) {
             self::assertTrue($refusal->hasEndedSignIn());
+            self::assertSame('Your sign-in has ended. Sign in again.', $refusal->getSentence()->render());
             self::assertSame([], $this->challenges->challenges);
+        }
+    }
+
+    public function testAWaitingSignInThatTookTooLongIsRefusedWithThatReason(): void
+    {
+        try {
+            $this->options(null, RefusalReason::Expired)->build();
+            self::fail('Options were given');
+        } catch (PasskeyRefusedException $refusal) {
+            self::assertSame(
+                [true, 'Your sign-in took too long and has ended. Sign in again.'],
+                [$refusal->hasEndedSignIn(), $refusal->getSentence()->render()]
+            );
         }
     }
 
@@ -74,17 +91,19 @@ class VerificationOptionsTest extends TestCase
      * Options for the session's waiting sign-in
      *
      * @param PendingSignInFake|null $pending
+     * @param RefusalReason|null $endedBy Why the session's waiting sign-in ended, when it did
      * @return VerificationOptions
      */
-    private function options(?PendingSignInFake $pending): VerificationOptions
+    private function options(?PendingSignInFake $pending, ?RefusalReason $endedBy = null): VerificationOptions
     {
         return new VerificationOptions(
-            new SignInFlowFake($pending),
+            new SignInFlowFake($pending, $endedBy),
             $this->passkeys,
             new StorefrontFake(),
             new CeremonyChallenges(new ChallengeGeneratorFake(), $this->challenges, new PasskeyNotices()),
             new RequestOptionsBuilderFake(),
-            new PasskeyNotices()
+            new PasskeyNotices(),
+            new SignInNotices()
         );
     }
 }
