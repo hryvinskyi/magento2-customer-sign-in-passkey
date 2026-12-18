@@ -11,12 +11,17 @@
     <body>
         <referenceContainer name="customer.signin.verify.methods">
             <!-- Shown whenever the waiting customer has a passkey, switched off for the website or not -->
+            <!-- First: a passkey answers with one touch, so the page opens on it -->
             <block class="Magento\Framework\View\Element\Template"
                    name="customer.signin.verify.passkey"
                    template="Hryvinskyi_CustomerSignInPasskey::verify/method.phtml">
                 <arguments>
                     <argument name="pending_view_model" xsi:type="object">Hryvinskyi\CustomerSignInFrontend\ViewModel\Pending</argument>
                     <argument name="passkey_view_model" xsi:type="object">Hryvinskyi\CustomerSignInPasskey\ViewModel\SecondStep</argument>
+                    <argument name="panel_code" xsi:type="string">passkey</argument>
+                    <argument name="sort_order" xsi:type="number">10</argument>
+                    <argument name="switch_label" xsi:type="string" translate="true">Use a passkey instead</argument>
+                    <argument name="fallback_prompt" xsi:type="string" translate="true">Can't use your passkey?</argument>
                 </arguments>
             </block>
         </referenceContainer>

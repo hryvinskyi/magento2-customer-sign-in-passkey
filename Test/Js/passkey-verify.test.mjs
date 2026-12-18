@@ -6,8 +6,8 @@
 // @ts-check
 
 /*
- * The second-step page's passkey widget: a "Use a passkey" button that finishes the sign-in waiting for its second
- * step.
+ * The second-step page's passkey widget: a "Sign in with a passkey" button that finishes the sign-in waiting for its
+ * second step.
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -20,7 +20,7 @@ const ACCOUNT = ORIGIN + '/customer/account/';
 
 const MARKUP = '<div id="customer-signin-passkey-verify">'
     + '<div data-role="passkey-supported" hidden>'
-    + '<button type="button" data-role="passkey-action">Use a passkey</button>'
+    + '<button type="button" data-role="passkey-action">Sign in with a passkey</button>'
     + '<div role="alert" data-role="passkey-message" hidden></div>'
     + '</div>'
     + '</div>';

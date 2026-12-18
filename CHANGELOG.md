@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-18
+
+### Changed
+- The passkey's part of the second-step page is the first panel of **Two-step verification** (`sort_order` 10) (with
+  `hryvinskyi/magento2-customer-sign-in-frontend` 1.2, now required): the heading **Two-step verification**,
+  `Confirm it is you with the passkey on this device or your phone.` and the button **Sign in with a passkey**
+  (was **Use a passkey**). A browser without passkeys reads `This browser cannot use passkeys. Choose another way to
+  confirm it is you below.` Under it, **Can't use your passkey?**; from another panel, **Use a passkey instead** opens
+  it.
+
+### Removed
+- The `alternative_label` argument of the **Sign-in & Security** section, and the phrases
+  `Confirm with the passkey on this device or your phone.` and `Use a passkey` from the package's translations.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added

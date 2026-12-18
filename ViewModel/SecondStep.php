@@ -13,7 +13,7 @@ use Hryvinskyi\CustomerSignInPasskey\Model\PasskeyMethod;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 
 /**
- * The "Use a passkey" button of the second-step page
+ * The "Sign in with a passkey" button of the second-step page
  *
  * The page shows it whenever the waiting customer has a passkey: a method switched off for the website still
  * finishes a sign-in for the customers who have it.

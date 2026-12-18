@@ -12,7 +12,7 @@ A sign-in method of the customer sign-in suite. A customer adds passkeys from **
 - Below it, the field **Name of the new passkey** (for example `Work laptop`, up to 64 characters) and the button **Add a passkey**. The browser asks the customer to create the passkey and unlock the device. The page then shows `The passkey was added.` A passkey added without a name is listed as **Passkey**.
 - A browser that cannot create passkeys shows `This browser cannot create passkeys. Open this page in a browser that supports them to add one.` in place of the field and the button.
 
-Adding or removing a passkey needs a recent sign-in, and the customer gets an email about each passkey added or removed (both from `hryvinskyi/magento2-customer-sign-in-frontend` and the sign-in engine). While the customer has no second step yet, the **Passkeys** section is the one **Sign-in & Security** shows first; the other methods are folded under the words that offer them instead (for example **Use an authenticator app instead**). A passkey is also a second step: the customer's first passkey gives them ten recovery codes, shown once on **Sign-in & Security** after the add, and from then on a sign-in with the password or an email code goes on to **Finish signing in**, where the passkey or a recovery code finishes it. The codes go with the customer's last second-step method. While the store requires a second step from the customer's group, the customer cannot remove their last second step: the page shows `Your store requires a second sign-in step. Add another method before you remove this one.`
+Adding or removing a passkey needs a recent sign-in, and the customer gets an email about each passkey added or removed (both from `hryvinskyi/magento2-customer-sign-in-frontend` and the sign-in engine). While the customer has no second step yet, **Sign-in & Security** shows the **Passkeys** section first among the methods offered side by side as choices. A passkey is also a second step: the customer's first passkey gives them ten recovery codes, shown once on **Sign-in & Security** after the add, and from then on a sign-in with the password or an email code goes on to **Two-step verification**, where the passkey or a recovery code finishes it. The codes go with the customer's last second-step method. While the store requires a second step from the customer's group, the customer cannot remove their last second step: the page shows `Your store requires a second sign-in step. Add another method before you remove this one.`
 
 ### Sign in with a passkey
 
@@ -20,9 +20,9 @@ Inside the sign-in form, under **Sign In** and **Forgot Your Password?** and the
 
 A passkey sign-in is complete on its own: a customer whose account has a second step (an authenticator app, a phone or a passkey) is not asked for it. A browser without passkeys shows no button, and a browser without JavaScript shows none of the other ways to sign in.
 
-### Finish signing in with a passkey
+### Confirm a password sign-in with a passkey
 
-On **Finish signing in**, a customer who has a passkey sees a **Passkey** part: `Confirm with the passkey on this device or your phone.` and the button **Use a passkey**. On a browser with passkeys the page asks for the passkey as soon as it opens, and the answer finishes the sign-in. **Use a passkey** asks again after the customer closed the browser's prompt.
+On **Two-step verification**, a customer who has a passkey sees the passkey's panel first: `Confirm it is you with the passkey on this device or your phone.` and the button **Sign in with a passkey**. On a browser with passkeys the page asks for the passkey as soon as it opens, and the answer finishes the sign-in. **Sign in with a passkey** asks again after the customer closed the browser's prompt. A browser without passkeys shows `This browser cannot use passkeys. Choose another way to confirm it is you below.` in the panel. Under it, **Can't use your passkey?** leads to the customer's other ways; from another panel, **Use a passkey instead** comes back to this one.
 
 ### Messages
 
@@ -37,8 +37,8 @@ On **Finish signing in**, a customer who has a passkey sees a **Passkey** part: 
 | `This page has expired. Reload it and try again.` | The request did not carry the form key of the visitor's session. |
 | `Too many passkey sign-ins were started from your network. Try again later.` | The network reached **Passkey Sign-ins per Network per Hour**. |
 | `Passkey sign-in is not available.` | Passkeys are switched off for the website. |
-| `You have no passkey for this store. Finish signing in another way.` | **Use a passkey** for a waiting customer who has no passkey for this store. |
-| `Your sign-in has ended. Sign in again.` | **Use a passkey** after the waiting sign-in has ended. |
+| `You have no passkey for this store. Finish signing in another way.` | **Sign in with a passkey** for a waiting customer who has no passkey for this store. |
+| `Your sign-in has ended. Sign in again.` | **Sign in with a passkey** after the waiting sign-in has ended. |
 | `The name of a passkey can be at most 64 characters long.` | The name typed was longer. |
 
 ## Configuration
@@ -54,7 +54,7 @@ Every view of the sign-in page on a browser with passkey autofill starts a passk
 
 ### When it is switched off
 
-On that website the sign-in page shows no passkey button and no autofill, **Sign-in & Security** shows no **Passkeys** section, and a passkey sign-in is refused with `Passkey sign-in is not available.` A customer who has a passkey can still use it on **Finish signing in**.
+On that website the sign-in page shows no passkey button and no autofill, **Sign-in & Security** shows no **Passkeys** section, and a passkey sign-in is refused with `Passkey sign-in is not available.` A customer who has a passkey can still use it on **Two-step verification**.
 
 ## Security behaviour
 
@@ -69,13 +69,13 @@ On that website the sign-in page shows no passkey button and no autofill, **Sign
 ## Limits
 
 - **The button needs JavaScript.** The sign-in page shows its other ways to sign in once its script has run.
-- **Hyvä themes are not supported.** The button, the section and the second-step part are Luma templates with RequireJS widgets.
+- **Hyvä themes are not supported.** The button, the section and the second-step panel are Luma templates with RequireJS widgets.
 
 ## Requirements
 
 - Magento Open Source or Adobe Commerce 2.4.x with a Luma-based theme, served over HTTPS. The suite is built and tested on 2.4.9.
 - PHP 8.1 to 8.5.
-- `hryvinskyi/magento2-customer-sign-in-api`, `-customer-sign-in` and `-customer-sign-in-frontend` ^1.1, `hryvinskyi/magento2-webauthn` ^1.0, `hryvinskyi/magento2-rate-limit` ^1.1, `hryvinskyi/magento2-client-address` ^1.1 and `hryvinskyi/magento2-clock` ^1.0.
+- `hryvinskyi/magento2-customer-sign-in-api` and `-customer-sign-in` ^1.1, `-customer-sign-in-frontend` ^1.2, `hryvinskyi/magento2-webauthn` ^1.0, `hryvinskyi/magento2-rate-limit` ^1.1, `hryvinskyi/magento2-client-address` ^1.1 and `hryvinskyi/magento2-clock` ^1.0.
 - The platform's Config, Customer and Store modules.
 
 ## Installation
@@ -99,7 +99,7 @@ Verify on the storefront, in a browser with passkeys: sign in as a customer, ope
 |---|---|
 | Method pool | Item `passkey` in the `methods` argument of `Hryvinskyi\CustomerSignIn\Model\MethodPool`, global `etc/di.xml`: `Model\PasskeyMethod`, roles `SignIn`, `Verification` and `Enforcement`. |
 | Storefront route | Added to frontName `customersignin` before `Hryvinskyi_CustomerSignInFrontend`, all POST with JSON answers and the form key checked: `passkey/signInOptions`, `passkey/signIn`, `passkey/registerOptions`, `passkey/register`, `passkey/verifyOptions`, `passkey/verify`. |
-| Layout | `customer_account_login`: `customer.signin.passkey.button` in `customer.signin.login.alternatives` (the sign-in form's other ways to sign in, from `hryvinskyi/magento2-customer-sign-in-frontend`), last. `customersignin_security_index`: `customer.signin.security.passkey` in `customer.signin.security.sections`, first, with the argument `alternative_label` **Use a passkey instead**. `customersignin_verify_index`: `customer.signin.verify.passkey` in `customer.signin.verify.methods`. |
+| Layout | `customer_account_login`: `customer.signin.passkey.button` in `customer.signin.login.alternatives` (the sign-in form's other ways to sign in, from `hryvinskyi/magento2-customer-sign-in-frontend`), last. `customersignin_security_index`: `customer.signin.security.passkey` in `customer.signin.security.sections`, first. `customersignin_verify_index`: `customer.signin.verify.passkey` in `customer.signin.verify.methods`, first, with the panel arguments `panel_code` `passkey`, `switch_label` **Use a passkey instead** and `fallback_prompt` **Can't use your passkey?**. |
 | Scripts | `js/passkey-sign-in`, `js/passkey-register`, `js/passkey-verify`, with `passkey-widget`, `passkey-ceremony`, `passkey-endpoints`, `passkey-page`, `widget-config` and `autocomplete-tokens`. |
 | Tables | `hryvinskyi_customer_sign_in_passkey` (one row per passkey factor: website, credential id and its SHA-256, public key, signature counter, authenticator model, transports; deleted with its factor) and `hryvinskyi_customer_sign_in_passkey_user` (the random user handle of each customer; deleted with the customer). |
 | Factor details | Item `passkey` in the `providers` argument of `Hryvinskyi\CustomerSignIn\Model\FactorDetails`, global `etc/di.xml`: `Model\PasskeyFactorDetails` names the passkey provider for the people told about an added or removed passkey. |
@@ -122,7 +122,7 @@ The method joins the engine's pool from the global `etc/di.xml`, keyed by its co
 </type>
 ```
 
-`PasskeyMethod` implements `Hryvinskyi\CustomerSignInApi\Api\SignInMethodInterface`: code `passkey`, label `Passkey`, roles `[SignInRole::SignIn, SignInRole::Verification, SignInRole::Enforcement]`, switched on per website by `customer_sign_in/passkey/enabled`. With the `Enforcement` role a customer's passkey makes the second step due after any other first step. Its sign-in button, account section and second-step part use the containers and view models of `hryvinskyi/magento2-customer-sign-in-frontend`, and the WebAuthn ceremonies come from `hryvinskyi/magento2-webauthn`.
+`PasskeyMethod` implements `Hryvinskyi\CustomerSignInApi\Api\SignInMethodInterface`: code `passkey`, label `Passkey`, roles `[SignInRole::SignIn, SignInRole::Verification, SignInRole::Enforcement]`, switched on per website by `customer_sign_in/passkey/enabled`. With the `Enforcement` role a customer's passkey makes the second step due after any other first step. Its sign-in button, account section and second-step panel use the containers and view models of `hryvinskyi/magento2-customer-sign-in-frontend`, and the WebAuthn ceremonies come from `hryvinskyi/magento2-webauthn`.
 
 ### Passkey providers
 

@@ -9,8 +9,8 @@
  * Finishing a sign-in that waits for its second step with one of the customer's passkeys.
  *
  * On a browser with passkeys the widget asks for the passkey as soon as the page opens: the verify endpoints offer
- * the waiting customer's own passkeys, and the page they answer opens. Its "Use a passkey" button stays for when the
- * person dismissed that prompt or the browser asks only after a press.
+ * the waiting customer's own passkeys, and the page they answer opens. Its "Sign in with a passkey" button stays for
+ * when the person dismissed that prompt or the browser asks only after a press.
  *
  * `x-magento-init` starts the widget on its root with the template's config; the page's `window` is reached only here.
  */
